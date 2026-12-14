@@ -79,7 +79,6 @@ flowchart LR
 | Repository | What it shows |
 |---|---|
 | [access-hub](https://github.com/AmanagantiKranthi/access-hub) | User management web app on Node.js, Express and PostgreSQL: role-based access, session auth, CSP, CSRF checks and rate limiting, 43 API tests |
-| [aws-serverless-data-lake](https://github.com/AmanagantiKranthi/aws-serverless-data-lake) | A compact AWS Glue orders ETL with rejected-row handling and Athena quality checks |
 
 <br>
 
