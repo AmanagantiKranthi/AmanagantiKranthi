@@ -4,8 +4,7 @@
 
 ### Data Engineer · AWS Data Engineering · Generative AI
 
-Lakehouses on AWS, PySpark pipelines and SQL data models,<br>
-built so that every number can be traced and reconciled back to its source.
+Lakehouses on AWS, PySpark pipelines and SQL data models, built so that every number can be traced and reconciled back to its source.
 
 [LinkedIn](https://www.linkedin.com/in/kranthi-kumar-a-b75b9965/) · [Email](mailto:kranthiamanaganti@gmail.com) · Hyderabad, India
 
