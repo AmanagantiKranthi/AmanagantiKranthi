@@ -51,7 +51,7 @@ flowchart LR
 
 ### Financial lakehouse on AWS: mutual-fund analytics
 
-[**enterprise-realtime-financial-lakehouse**](https://github.com/AmanagantiKranthi/enterprise-realtime-financial-lakehouse) · PySpark · AWS Glue · Athena · Power BI
+[**enterprise-financial-data-lakehouse**](https://github.com/AmanagantiKranthi/enterprise-financial-data-lakehouse) · PySpark · AWS Glue · Athena · Power BI
 
 **Problem.** A mutual-fund registrar (synthetic data) needs investor, folio, transaction and NAV feeds cleaned and turned into AUM and portfolio reporting, with problem positions surfaced for review instead of silently corrected.
 
