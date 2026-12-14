@@ -61,24 +61,25 @@ flowchart LR
 
 <sub>Batch implementation. CDC and streaming are on the roadmap and not yet built.</sub>
 
-### RAG knowledge assistant: a local LLM over private documents
+### RAG knowledge assistant: grounded answers over private documents
 
-[**ai-rag-knowledge-assistant**](https://github.com/AmanagantiKranthi/ai-rag-knowledge-assistant) · Python · LangChain · Qdrant
+[**ai-rag-knowledge-assistant**](https://github.com/AmanagantiKranthi/ai-rag-knowledge-assistant) · Python · PostgreSQL + pgvector · LangGraph · FastAPI
 
-**Problem.** Answer questions over internal PDFs without sending them to a hosted model, and show where each answer came from.
+**Problem.** Answer questions over internal documents without sending them to a hosted model, cite where each answer came from, and say so when the documents do not contain the answer.
 
-- Ingests PDF and text files, splits them into overlapping chunks and stores Ollama embeddings in Qdrant.
-- Answers only from the retrieved passages, at temperature 0, and lists the source file, page and similarity score behind each answer.
+- Hybrid retrieval: pgvector cosine search and PostgreSQL full-text search, merged with reciprocal rank fusion.
+- A LangGraph flow answers only from numbered passages with citations, and refuses without calling the model when the evidence is weak.
+- Served through a REST API, an MCP server and a CLI, with an evaluation harness (Hit@k, MRR, refusal accuracy) and 53 tests against pgvector in CI.
 
-**Stack:** Python · LangChain · Ollama · Qdrant · Docker Compose
+**Stack:** Python · PostgreSQL / pgvector · LangGraph · LangChain · Ollama · FastAPI · MCP · Docker
 
-<sub>Prototype.</sub>
+<sub>Prototype. Evaluated so far with an offline baseline; results with neural embeddings are not yet published.</sub>
 
 ### Also on GitHub
 
 | Repository | What it shows |
 |---|---|
-| [access-hub](https://github.com/AmanagantiKranthi/access-hub) | User management web app on Node.js, Express and PostgreSQL: role-based access, session auth, CSP, CSRF checks and rate limiting, 43 API tests |
+| [access-hub](https://github.com/AmanagantiKranthi/access-hub) | User management web app on Node.js, Express and PostgreSQL: role-based access, session auth, CSP, CSRF checks and rate limiting, with an OpenAPI 3.1 spec, 48 API and contract tests and CI |
 
 <br>
 
