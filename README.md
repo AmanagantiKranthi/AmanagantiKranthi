@@ -14,6 +14,8 @@
 <img src="https://img.shields.io/badge/Location-Hyderabad%2C%20India-FF6B35?style=for-the-badge&logo=googlemaps&logoColor=white" alt="Hyderabad, India">
 <img src="https://img.shields.io/badge/AWS-Certified%20Data%20Engineer%20--%20Associate-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900" alt="AWS certification">
 
+![Profile views](https://komarev.com/ghpvc/?username=AmanagantiKranthi&label=Profile%20views&color=0e75b6&style=flat)
+
 </div>
 
 ---
