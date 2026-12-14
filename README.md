@@ -47,8 +47,6 @@ flowchart LR
 
 **Stack:** PySpark · PostgreSQL · AWS Glue · S3 · Redshift Serverless · Terraform · Dagster · OHDSI ATLAS, Achilles, DQD · GitHub Actions
 
-<sub>Built with an AI coding assistant under my direction. Who decided, wrote and reviewed what is recorded in <code>docs/project_roles.md</code>.</sub>
-
 ### Financial lakehouse on AWS: mutual-fund analytics
 
 [**enterprise-financial-data-lakehouse**](https://github.com/AmanagantiKranthi/enterprise-financial-data-lakehouse) · PySpark · AWS Glue · Athena · Power BI
