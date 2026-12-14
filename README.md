@@ -1,110 +1,103 @@
-<!-- Profile README inspired by a grouped skill-badge layout; profile content is specific to AmanagantiKranthi. -->
 <div align="center">
 
-# Amanaganti Kranthi Kumar
+# Kranthi Kumar Amanaganti
 
-### AWS Data Engineer | AI Engineer
+### Data Engineer · AWS Data Engineering · Generative AI
 
-**AWS Certified Data Engineer – Associate**
+Lakehouses on AWS, PySpark pipelines and SQL data models, built so that every number can be traced and reconciled back to its source.
 
-**Cloud Data Pipelines · Generative AI · RAG & Agentic Applications**
+[LinkedIn](https://www.linkedin.com/in/kranthi-kumar-a-b75b9965/) · [Email](mailto:kranthiamanaganti@gmail.com) · Hyderabad, India
 
-<a href="https://www.linkedin.com/in/kranthi-kumar-a-b75b9965/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-<a href="mailto:kranthiamanaganti@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-<img src="https://img.shields.io/badge/Location-Hyderabad%2C%20India-FF6B35?style=for-the-badge&logo=googlemaps&logoColor=white" alt="Hyderabad, India">
-<img src="https://img.shields.io/badge/AWS-Certified%20Data%20Engineer%20--%20Associate-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900" alt="AWS certification">
-
-![Profile views](https://komarev.com/ghpvc/?username=AmanagantiKranthi&label=Profile%20views&color=0e75b6&style=flat)
+<img src="https://img.shields.io/badge/AWS%20Certified-Data%20Engineer%20%E2%80%93%20Associate-FF9900?style=flat-square&labelColor=232F3E" alt="AWS Certified Data Engineer – Associate">
 
 </div>
 
----
+<br>
 
-## 👋 About Me
+## About
 
-I am an **AWS Data Engineer with 5+ years of professional experience**, focused on building and supporting data pipelines.
+I'm a data engineer with 7+ years in IT, including 5 years of AWS data engineering: ETL on S3, Glue and PySpark, SQL development on SQL Server and PostgreSQL, and analytics on Athena and Redshift. I also build Generative AI applications, mainly retrieval-augmented generation (RAG) with LangChain and vector databases.
 
-I work with **AWS S3, Glue, Athena, Python, SQL and PySpark**, covering ETL development, data validation and data quality.
+The projects below are public and reproducible. Each one documents its architecture, its data-quality rules and the evidence that its outputs are correct.
 
-I also build **AI applications** using **LangChain, Ollama and Qdrant**, with a focus on document-based RAG and practical LLM workflows.
+<br>
 
-This profile brings together my data engineering and AI projects, along with the code and setup notes behind them.
+## Selected work
 
-**Focus:** AWS Data Engineering · AI Application Development
+### Healthcare lakehouse: EHR and claims to OMOP CDM 5.4
 
-[LinkedIn](https://www.linkedin.com/in/kranthi-kumar-a-b75b9965/) · Hyderabad, India
+[**enterprise-healthcare-omop-rwe**](https://github.com/AmanagantiKranthi/enterprise-healthcare-omop-rwe) · PySpark · PostgreSQL · AWS · Terraform
 
----
+**Problem.** Hospital records, FHIR resources and insurance claims each arrive in a different shape. Outcomes research needs them in one standard model, OMOP CDM 5.4, with proof that nothing was dropped or changed on the way.
 
-## 🛠️ Technical Skills
+```mermaid
+flowchart LR
+  A["EHR CSV<br/>FHIR R4<br/>Claims"] --> B["Bronze"]
+  B --> C["Silver<br/>typed, quarantine"]
+  C --> D["OMOP CDM 5.4"]
+  D --> E["Quality gate<br/>reconciliation, DQD"]
+  E --> F["Gold marts"]
+  D -. same code .-> G["AWS<br/>Glue, S3, Redshift"]
+```
 
-I have grouped the tools by area so it is easy to see the technologies I work with across data engineering and AI application development.
+- MIMIC-IV demo EHR data (as CSV and as FHIR R4) and CMS DE-SynPUF claims move Bronze → Silver → OMOP CDM 5.4 in PySpark, driven by versioned source-to-target mapping specs. The claims CDM holds 63 million rows.
+- Every ETL is restated independently in SQL and compared row by row (0 differing rows), and the CSV-built and FHIR-built CDMs are reconciled against each other. Achilles and DataQualityDashboard run on each CDM, with every failed check explained.
+- The same code runs on AWS: Glue 5.1, S3 with KMS, a Redshift Serverless Gold warehouse, CloudTrail and alerts, all provisioned with Terraform. AWS outputs reproduce the local build's fingerprints.
+- 287 tests in GitHub Actions (including PostgreSQL integration tests, ruff, mypy, pip-audit and Terraform validate), Dagster orchestration with retries and restart from the failed step, and 10 architecture decision records.
 
-| Area | Technologies |
+**Stack:** PySpark · PostgreSQL · AWS Glue · S3 · Redshift Serverless · Terraform · Dagster · OHDSI ATLAS, Achilles, DQD · GitHub Actions
+
+<sub>Built with an AI coding assistant under my direction. Who decided, wrote and reviewed what is recorded in <code>docs/project_roles.md</code>.</sub>
+
+### Financial lakehouse on AWS: mutual-fund analytics
+
+[**enterprise-realtime-financial-lakehouse**](https://github.com/AmanagantiKranthi/enterprise-realtime-financial-lakehouse) · PySpark · AWS Glue · Athena · Power BI
+
+**Problem.** A mutual-fund registrar (synthetic data) needs investor, folio, transaction and NAV feeds cleaned and turned into AUM and portfolio reporting, with problem positions surfaced for review instead of silently corrected.
+
+- Medallion lakehouse on S3: four Glue PySpark jobs take Bronze CSV to Silver Parquet, and four Glue validation jobs run 13 checks each and fail the run on any breach.
+- Athena builds the Gold layer: as-of-NAV portfolio valuation and AUM by investor, scheme and AMC. All four levels reconcile to the same total, and 1,635 negative positions are kept as reconciliation exceptions.
+- A two-page Power BI report, an Athena SQL validation pack, KYC exception reporting and reproducible synthetic data generators with unit tests.
+
+**Stack:** Python · PySpark · AWS Glue · Glue Data Catalog · S3 · Athena · Parquet · Power BI
+
+<sub>Batch implementation. CDC and streaming are on the roadmap and not yet built.</sub>
+
+### RAG knowledge assistant: a local LLM over private documents
+
+[**ai-rag-knowledge-assistant**](https://github.com/AmanagantiKranthi/ai-rag-knowledge-assistant) · Python · LangChain · Qdrant
+
+**Problem.** Answer questions over internal PDFs without sending them to a hosted model, and show where each answer came from.
+
+- Ingests PDF and text files, splits them into overlapping chunks and stores Ollama embeddings in Qdrant.
+- Answers only from the retrieved passages, at temperature 0, and lists the source file, page and similarity score behind each answer.
+
+**Stack:** Python · LangChain · Ollama · Qdrant · Docker Compose
+
+<sub>Prototype.</sub>
+
+### Also on GitHub
+
+| Repository | What it shows |
 |---|---|
-| ☁️ **AWS & Cloud Data Engineering** | <a href="https://aws.amazon.com/s3/"><img alt="Amazon S3" src="https://img.shields.io/badge/Amazon%20S3-569A31.svg?logo=amazons3&logoColor=white"></a> <a href="https://aws.amazon.com/glue/"><img alt="AWS Glue" src="https://img.shields.io/badge/AWS%20Glue-FF9900.svg?logo=amazonaws&logoColor=white"></a> <a href="https://aws.amazon.com/athena/"><img alt="Amazon Athena" src="https://img.shields.io/badge/Athena-8C4FFF.svg?logo=amazonaws&logoColor=white"></a> <a href="https://aws.amazon.com/lambda/"><img alt="AWS Lambda" src="https://img.shields.io/badge/Lambda-FF9900.svg?logo=awslambda&logoColor=white"></a> <a href="https://aws.amazon.com/iam/"><img alt="AWS IAM" src="https://img.shields.io/badge/IAM-232F3E.svg?logo=amazonaws&logoColor=white"></a> <a href="https://aws.amazon.com/cloudwatch/"><img alt="CloudWatch" src="https://img.shields.io/badge/CloudWatch-FF4F8B.svg?logo=amazonaws&logoColor=white"></a> |
-| 🐍 **Python & Data Processing** | <img alt="Python" src="https://img.shields.io/badge/Python-3776AB.svg?logo=python&logoColor=white"> <img alt="PySpark" src="https://img.shields.io/badge/PySpark-E25A1C.svg?logo=apachespark&logoColor=white"> <img alt="Pandas" src="https://img.shields.io/badge/Pandas-150458.svg?logo=pandas&logoColor=white"> <img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-F37626.svg?logo=jupyter&logoColor=white"> |
-| 🗄️ **Databases & SQL** | <img alt="SQL" src="https://img.shields.io/badge/SQL-025E8C.svg?logo=databricks&logoColor=white"> <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1.svg?logo=postgresql&logoColor=white"> <img alt="Microsoft SQL Server" src="https://img.shields.io/badge/SQL%20Server-CC2927.svg?logo=microsoftsqlserver&logoColor=white"> <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-47A248.svg?logo=mongodb&logoColor=white"> <img alt="Redis" src="https://img.shields.io/badge/Redis-DC382D.svg?logo=redis&logoColor=white"> |
-| 🤖 **AI / LLM / Agentic Workflows** | <img alt="LangGraph" src="https://img.shields.io/badge/LangGraph-1C3C3C.svg?logo=langchain&logoColor=white"> <img alt="LangChain" src="https://img.shields.io/badge/LangChain-1C3C3C.svg?logo=chainlink&logoColor=white"> <img alt="CrewAI" src="https://img.shields.io/badge/CrewAI-6D28D9.svg"> <img alt="Ollama" src="https://img.shields.io/badge/Ollama-000000.svg?logo=ollama&logoColor=white"> <img alt="RAG" src="https://img.shields.io/badge/RAG-DB2777.svg"> <img alt="MCP" src="https://img.shields.io/badge/MCP-475569.svg"> |
-| 🔎 **Vector Search & AI Data Stores** | <img alt="Qdrant" src="https://img.shields.io/badge/Qdrant-DC244C.svg"> <img alt="Milvus" src="https://img.shields.io/badge/Milvus-00A1EA.svg"> <img alt="Elasticsearch" src="https://img.shields.io/badge/Elasticsearch-005571.svg?logo=elasticsearch&logoColor=white"> |
-| 📦 **Data Formats & Engineering** | <img alt="Apache Parquet" src="https://img.shields.io/badge/Parquet-50ABF1.svg?logo=apacheparquet&logoColor=white"> <img alt="CSV" src="https://img.shields.io/badge/CSV-237346.svg"> <img alt="JSON" src="https://img.shields.io/badge/JSON-000000.svg?logo=json&logoColor=white"> <img alt="ETL" src="https://img.shields.io/badge/ETL%2FELT-2563EB.svg"> <img alt="Data Quality" src="https://img.shields.io/badge/Data%20Quality-0F766E.svg"> |
-| 🧰 **DevOps, Containers & Tools** | <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED.svg?logo=docker&logoColor=white"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker%20Compose-2496ED.svg?logo=docker&logoColor=white"> <img alt="Linux" src="https://img.shields.io/badge/Linux-FCC624.svg?logo=linux&logoColor=black"> <img alt="Git" src="https://img.shields.io/badge/Git-F05032.svg?logo=git&logoColor=white"> <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717.svg?logo=github&logoColor=white"> <img alt="PowerShell" src="https://img.shields.io/badge/PowerShell-5391FE.svg?logo=powershell&logoColor=white"> |
+| [access-hub](https://github.com/AmanagantiKranthi/access-hub) | User management web app on Node.js, Express and PostgreSQL: role-based access, session auth, CSP, CSRF checks and rate limiting, 43 API tests |
+| [aws-serverless-data-lake](https://github.com/AmanagantiKranthi/aws-serverless-data-lake) | A compact AWS Glue orders ETL with rejected-row handling and Athena quality checks |
 
----
+<br>
 
-## 🎓 AWS Certification
+## Stack
+
+| Area | Tools |
+|---|---|
+| **Data engineering** | Python · SQL · PySpark / Apache Spark · ETL/ELT · Parquet · medallion architecture · data-quality and reconciliation checks |
+| **AWS** | S3 · Glue · Athena · Redshift · Lambda · IAM · KMS · CloudWatch · CloudTrail |
+| **Databases** | PostgreSQL · SQL Server · Amazon Redshift |
+| **Generative AI** | LangChain · LangGraph · RAG · Qdrant · pgvector · Ollama · MCP |
+| **APIs** | FastAPI · REST · Node.js / Express |
+| **Engineering** | Terraform · Docker · GitHub Actions · Dagster · pytest · Git |
+
+<br>
 
 <div align="center">
-
-<img src="https://img.shields.io/badge/AWS%20CERTIFIED-Data%20Engineer%20--%20Associate-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900" alt="AWS Certified Data Engineer – Associate">
-
-**AMANAGANTI KRANTHI KUMAR**
-
-</div>
-
-| Credential Detail | Certificate Information |
-|---|---|
-| Certification | AWS Certified Data Engineer – Associate |
-| Validation Number | `9e8ec306742b471293c8b17784a25255` |
-| Issue Date | September 30, 2026 |
-| Expiration Date | September 30, 2029 |
-| Validation Portal | [AWS Certification Verification](https://aws.amazon.com/verification) |
-
-You can check this certificate on the AWS verification portal using the validation number above. I added these details from the certificate image I shared; I have not independently verified them through the portal here.
-
----
-
-## 🚀 Featured Projects
-
-| Project | Description & Stack |
-|---|---|
-| **[AWS Serverless Data Lake — Orders ETL](https://github.com/AmanagantiKranthi/aws-serverless-data-lake)** | A sample orders pipeline built with PySpark. It checks input records, separates rejected rows, removes duplicates and writes the cleaned data in Parquet format. **Tools:** AWS Glue · S3 · PySpark · Athena SQL. *The code and notes are available here; I have not added proof of a live AWS run yet.* |
-| **[AI RAG Knowledge Assistant — Local LLM + Qdrant](https://github.com/AmanagantiKranthi/ai-rag-knowledge-assistant)** | A small local RAG application that can ingest PDF and TXT files, create embeddings with Ollama, store them in Qdrant and answer questions using the retrieved content. **Tools:** Python · LangChain · Ollama · Qdrant · Docker Compose. *I have published the prototype code; local run and retrieval test results are still to be added.* |
-| **[Multi-service AI & Data Platform — Case Study](https://github.com/AmanagantiKranthi/tinitiate-multiservice-ai-data-platform)** | Notes from setting up and checking a multi-service environment with Docker Compose. I have documented the containers, ports, service status and a few troubleshooting steps. **Tools:** Docker Compose · PostgreSQL · Kafka · MongoDB · Redis · object storage · vector databases. *The original platform is maintained by [Tinitiate](https://github.com/venkata-bcs/tinitiate-ai-setup); this repository documents my own setup and validation work.* |
-
----
-
-## 📚 Learning Resources
-
-I use these repositories by [venkata-bcs](https://github.com/venkata-bcs) as learning references. They are shared here for reference, not as projects created by me.
-
-| Area | Learning Repositories |
-|---|---|
-| **AWS & Data Engineering** | [AWS Masterclass](https://github.com/venkata-bcs/aws-masterclass) · [dbt Masterclass](https://github.com/venkata-bcs/dbt-masterclass) · [Databricks](https://github.com/venkata-bcs/databricks-masterclass) · [AWS CLI](https://github.com/venkata-bcs/aws-cli-installation) |
-| **AI & Agentic Development** | [LangGraph](https://github.com/venkata-bcs/langgraph-masterclass) · [CrewAI](https://github.com/venkata-bcs/crew-ai-masterclass) · [AWS Bedrock](https://github.com/venkata-bcs/aws-bedrock-masterclass) · [Agentic AI/ML](https://github.com/venkata-bcs/automation-ai-ml-agentic) · [Ollama](https://github.com/venkata-bcs/ollama-venkata) |
-| **Python & APIs** | [Python Core](https://github.com/venkata-bcs/python-core-language) · [Python Async](https://github.com/venkata-bcs/python-async) · [FastAPI](https://github.com/venkata-bcs/python-fastapi) · [Django](https://github.com/venkata-bcs/python-django) · [API Programming](https://github.com/venkata-bcs/api-programming) |
-
----
-
-## 🤝 Connect With Me
-
-<div align="center">
-
-<a href="https://www.linkedin.com/in/kranthi-kumar-a-b75b9965/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-<a href="mailto:kranthiamanaganti@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-
-<br><br>
-
-*Build · Validate · Document · Improve*
-
+<img src="https://komarev.com/ghpvc/?username=AmanagantiKranthi&label=Profile%20views&color=6b7280&style=flat-square" alt="Profile views">
 </div>
