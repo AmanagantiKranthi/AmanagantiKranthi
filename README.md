@@ -49,17 +49,20 @@ flowchart LR
 
 ### Financial lakehouse on AWS: mutual-fund analytics
 
-[**enterprise-financial-data-lakehouse**](https://github.com/AmanagantiKranthi/enterprise-financial-data-lakehouse) · PySpark · AWS Glue · Athena · Power BI
+[**enterprise-financial-data-lakehouse**](https://github.com/AmanagantiKranthi/enterprise-financial-data-lakehouse) · PySpark · AWS Glue · Apache Iceberg · Terraform · Power BI
 
 **Problem.** A mutual-fund registrar (synthetic data) needs investor, folio, transaction and NAV feeds cleaned and turned into AUM and portfolio reporting, with problem positions surfaced for review instead of silently corrected.
 
 - Medallion lakehouse on S3: four Glue PySpark jobs take Bronze CSV to Silver Parquet, and four Glue validation jobs run 13 checks each and fail the run on any breach.
 - Athena builds the Gold layer: as-of-NAV portfolio valuation and AUM by investor, scheme and AMC. All four levels reconcile to the same total, and 1,635 negative positions are kept as reconciliation exceptions.
-- A two-page Power BI report, an Athena SQL validation pack, KYC exception reporting and reproducible synthetic data generators with unit tests.
+- The Glue jobs run on one tested PySpark package with no hard-coded paths, and their output was checked to match the original scripts.
+- An Apache Iceberg CDC merge applies AWS DMS-format change files safely when batches are replayed or arrive out of order.
+- Terraform provisions the stack, with Step Functions orchestration. CI runs 92 tests, including Iceberg, plus Terraform checks.
+- A two-page Power BI report, an Athena SQL validation pack, KYC exception reporting and reproducible synthetic data generators.
 
-**Stack:** Python · PySpark · AWS Glue · Glue Data Catalog · S3 · Athena · Parquet · Power BI
+**Stack:** Python · PySpark · AWS Glue · Apache Iceberg · S3 · Athena · Terraform · Step Functions · GitHub Actions · Power BI
 
-<sub>Batch implementation. CDC and streaming are on the roadmap and not yet built.</sub>
+<sub>The batch pipeline ran in AWS. The CDC merge and the Terraform stack are tested in CI but not yet deployed; streaming is not built.</sub>
 
 ### RAG knowledge assistant: grounded answers over private documents
 
