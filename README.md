@@ -43,9 +43,9 @@ flowchart LR
 - MIMIC-IV demo EHR data (as CSV and as FHIR R4) and CMS DE-SynPUF claims move Bronze → Silver → OMOP CDM 5.4 in PySpark, driven by versioned source-to-target mapping specs. The claims CDM holds 63 million rows.
 - Every ETL is restated independently in SQL and compared row by row (0 differing rows), and the CSV-built and FHIR-built CDMs are reconciled against each other. Achilles and DataQualityDashboard run on each CDM, with every failed check explained.
 - The same code runs on AWS: Glue 5.1, S3 with KMS, a Redshift Serverless Gold warehouse, CloudTrail and alerts, all provisioned with Terraform. AWS outputs reproduce the local build's fingerprints.
-- 287 tests in GitHub Actions (including PostgreSQL integration tests, ruff, mypy, pip-audit and Terraform validate), Dagster orchestration with retries and restart from the failed step, and 10 architecture decision records.
+- 323 tests in GitHub Actions (including PostgreSQL and Delta Lake tests, ruff, mypy, pip-audit and Terraform validate), Dagster orchestration with retries and restart from the failed step, Silver snapshots that keep each CDM build's inputs consistent, incremental Silver tables merged by key in Delta Lake (tested on synthetic change sets), and 11 architecture decision records.
 
-**Stack:** PySpark · PostgreSQL · AWS Glue · S3 · Redshift Serverless · Terraform · Dagster · OHDSI ATLAS, Achilles, DQD · GitHub Actions
+**Stack:** PySpark · Delta Lake · PostgreSQL · AWS Glue · S3 · Redshift Serverless · Terraform · Dagster · OHDSI ATLAS, Achilles, DQD · GitHub Actions
 
 ### Financial lakehouse on AWS: mutual-fund analytics
 
