@@ -8,100 +8,60 @@
 
 # Kranthi Kumar Amanaganti
 
-### Data Engineer · AWS Data Engineering · Generative AI
+### Data Engineer · AWS · PySpark · SQL
 
-Lakehouses on AWS, PySpark pipelines and SQL data models, built so that every number can be traced and reconciled back to its source.
+Reliable data pipelines with traceable quality checks and reconciled outputs.
 
-[LinkedIn](https://www.linkedin.com/in/kranthi-kumar-a-b75b9965/) · [Email](mailto:kranthiamanaganti@gmail.com) · Hyderabad, India
+Hyderabad, India · [LinkedIn](https://www.linkedin.com/in/kranthi-kumar-a-b75b9965/) · [Email](mailto:kranthiamanaganti@gmail.com)
 
 <a href="https://www.credly.com/badges/c844057f-0bb9-48f4-8944-9f55b54602d2/public_url"><img src="https://img.shields.io/badge/AWS%20Certified-Data%20Engineer%20%E2%80%93%20Associate-FF9900?style=flat-square&labelColor=232F3E" alt="AWS Certified Data Engineer – Associate"></a>
 
 </div>
 
-<br>
-
 ## About
 
-I'm a data engineer with 7+ years in IT, including 5 years of AWS data engineering: ETL on S3, Glue and PySpark, SQL development on SQL Server and PostgreSQL, and analytics on Athena and Redshift. I also build Generative AI applications, mainly retrieval-augmented generation (RAG) with LangChain and vector databases.
+Data engineer with 7+ years in IT, including 5 years in AWS data engineering. I build batch lakehouses and data products with S3, Glue, PySpark, SQL, Athena and Redshift. My public portfolio documents the architecture, tests, data-quality rules and evidence behind each result.
 
-The projects below are public and reproducible. Each one documents its architecture, its data-quality rules and the evidence that its outputs are correct.
+Portfolio projects use de-identified or synthetic data. Each repository states what ran in AWS and what is tested but not deployed.
 
-<br>
+## Featured work
 
-## Selected work
+### [Healthcare lakehouse: EHR and claims to OMOP CDM 5.4](https://github.com/AmanagantiKranthi/enterprise-healthcare-omop-rwe)
 
-### Healthcare lakehouse: EHR and claims to OMOP CDM 5.4
+MIMIC-IV demo EHR, FHIR R4 and CMS DE-SynPUF claims flow through Bronze, Silver, OMOP CDM and Gold.
 
-[**enterprise-healthcare-omop-rwe**](https://github.com/AmanagantiKranthi/enterprise-healthcare-omop-rwe) · PySpark · PostgreSQL · AWS · Terraform
+- 63 million claims rows; independent SQL restatement found 0 differing rows.
+- CSV and FHIR builds reconcile; the same pipeline ran locally and on AWS with matching output fingerprints.
+- 323 CI tests, with PostgreSQL and Delta Lake integration coverage.
 
-**Problem.** Hospital records, FHIR resources and insurance claims each arrive in a different shape. Outcomes research needs them in one standard model, OMOP CDM 5.4, with proof that nothing was dropped or changed on the way.
+**Stack:** PySpark · PostgreSQL · Delta Lake · AWS Glue · S3 · Redshift · Terraform · Dagster
 
-```mermaid
-flowchart LR
-  A["EHR CSV<br/>FHIR R4<br/>Claims"] --> B["Bronze"]
-  B --> C["Silver<br/>typed, quarantine"]
-  C --> D["OMOP CDM 5.4"]
-  D --> E["Quality gate<br/>reconciliation, DQD"]
-  E --> F["Gold marts"]
-  D -. same code .-> G["AWS<br/>Glue, S3, Redshift"]
-```
+### [Financial lakehouse: mutual-fund analytics](https://github.com/AmanagantiKranthi/enterprise-financial-data-lakehouse)
 
-- MIMIC-IV demo EHR data (as CSV and as FHIR R4) and CMS DE-SynPUF claims move Bronze → Silver → OMOP CDM 5.4 in PySpark, driven by versioned source-to-target mapping specs. The claims CDM holds 63 million rows.
-- Every ETL is restated independently in SQL and compared row by row (0 differing rows), and the CSV-built and FHIR-built CDMs are reconciled against each other. Achilles and DataQualityDashboard run on each CDM, with every failed check explained.
-- The same code ran on AWS: Glue 5.1, S3 with KMS, a Redshift Serverless Gold warehouse, CloudTrail and alerts, all provisioned with Terraform and removed with `terraform destroy` once the project was complete. AWS outputs reproduced the local build's fingerprints.
-- 323 tests in GitHub Actions (including PostgreSQL and Delta Lake tests, ruff, mypy, pip-audit and Terraform validate), Dagster orchestration with retries and restart from the failed step, Silver snapshots that keep each CDM build's inputs consistent, incremental Silver tables merged by key in Delta Lake (tested on synthetic change sets), and 11 architecture decision records.
+Synthetic investor, transaction and NAV data flow through an AWS batch lakehouse into portfolio and AUM reporting.
 
-**Stack:** PySpark · Delta Lake · PostgreSQL · AWS Glue · S3 · Redshift Serverless · Terraform · Dagster · OHDSI ATLAS, Achilles, DQD · GitHub Actions
+- Portfolio totals reconcile across four reporting levels; 1,635 negative positions are retained as exceptions for review.
+- 92 CI tests cover the data jobs, Iceberg CDC merge and infrastructure checks.
+- The AWS batch MVP ran. The newer Terraform stack and Iceberg CDC work are tested but not deployed.
 
-### Financial lakehouse on AWS: mutual-fund analytics
+**Stack:** Python · PySpark · AWS Glue · S3 · Athena · Apache Iceberg · Terraform · Power BI
 
-[**enterprise-financial-data-lakehouse**](https://github.com/AmanagantiKranthi/enterprise-financial-data-lakehouse) · PySpark · AWS Glue · Apache Iceberg · Terraform · Power BI
+### [RAG knowledge assistant](https://github.com/AmanagantiKranthi/ai-rag-knowledge-assistant)
 
-**Problem.** A mutual-fund registrar (synthetic data) needs investor, folio, transaction and NAV feeds cleaned and turned into AUM and portfolio reporting, with problem positions surfaced for review instead of silently corrected.
+Local document question answering with hybrid pgvector and PostgreSQL full-text search, grounded citations and an evidence-based refusal path.
 
-- Medallion lakehouse on S3: four Glue PySpark jobs take Bronze CSV to Silver Parquet, and four Glue validation jobs run 13 checks each and fail the run on any breach.
-- Athena builds the Gold layer: as-of-NAV portfolio valuation and AUM by investor, scheme and AMC. All four levels reconcile to the same total, and 1,635 negative positions are kept as reconciliation exceptions.
-- The Glue jobs run on one tested PySpark package with no hard-coded paths, and their output was checked to match the original scripts.
-- An Apache Iceberg CDC merge applies AWS DMS-format change files safely when batches are replayed or arrive out of order.
-- Terraform provisions the stack, with Step Functions orchestration. CI runs 92 tests, including Iceberg, plus Terraform checks.
-- A two-page Power BI report, an Athena SQL validation pack, KYC exception reporting and reproducible synthetic data generators.
+- Includes an evaluation harness and 53 tests against PostgreSQL with pgvector.
+- The published evaluation is an offline hashing-embedder baseline; neural-embedding results are not yet published.
 
-**Stack:** Python · PySpark · AWS Glue · Apache Iceberg · S3 · Athena · Terraform · Step Functions · GitHub Actions · Power BI
+**Stack:** Python · PostgreSQL · pgvector · LangGraph · FastAPI · MCP · Ollama
 
-<sub>The batch pipeline ran in AWS. The CDC merge and the Terraform stack are tested in CI but not yet deployed; streaming is not built.</sub>
+## More work
 
-### RAG knowledge assistant: grounded answers over private documents
+[access-hub](https://github.com/AmanagantiKranthi/access-hub) — Node.js and PostgreSQL user-management API with role-based access, session security, an OpenAPI contract and 48 automated tests.
 
-[**ai-rag-knowledge-assistant**](https://github.com/AmanagantiKranthi/ai-rag-knowledge-assistant) · Python · PostgreSQL + pgvector · LangGraph · FastAPI
+## Toolkit
 
-**Problem.** Answer questions over internal documents without sending them to a hosted model, cite where each answer came from, and say so when the documents do not contain the answer.
-
-- Hybrid retrieval: pgvector cosine search and PostgreSQL full-text search, merged with reciprocal rank fusion.
-- A LangGraph flow answers only from numbered passages with citations, and refuses without calling the model when the evidence is weak.
-- Served through a REST API, an MCP server and a CLI, with an evaluation harness (Hit@k, MRR, refusal accuracy) and 53 tests against pgvector in CI.
-
-**Stack:** Python · PostgreSQL / pgvector · LangGraph · LangChain · Ollama · FastAPI · MCP · Docker
-
-<sub>Prototype. Evaluated so far with an offline baseline; results with neural embeddings are not yet published.</sub>
-
-### Also on GitHub
-
-| Repository | What it shows |
-|---|---|
-| [access-hub](https://github.com/AmanagantiKranthi/access-hub) | User management web app on Node.js, Express and PostgreSQL: role-based access, session auth, CSP, CSRF checks and rate limiting, with an OpenAPI 3.1 spec, 48 API and contract tests and CI |
-
-<br>
-
-## Stack
-
-| Area | Tools |
-|---|---|
-| **Data engineering** | Python · SQL · PySpark / Apache Spark · ETL/ELT · Parquet · medallion architecture · data-quality and reconciliation checks |
-| **AWS** | S3 · Glue · Athena · Redshift · Lambda · IAM · KMS · CloudWatch · CloudTrail |
-| **Databases** | PostgreSQL · SQL Server · Amazon Redshift |
-| **Generative AI** | LangChain · LangGraph · RAG · Qdrant · pgvector · Ollama · MCP |
-| **APIs** | FastAPI · REST · Node.js / Express |
-| **Engineering** | Terraform · Docker · GitHub Actions · Dagster · pytest · Git |
-
-<br>
-
+**Data:** Python · SQL · PySpark / Spark · Delta Lake · Parquet · data quality and reconciliation  
+**AWS:** S3 · Glue · Athena · Redshift · IAM · KMS · CloudWatch · CloudTrail  
+**Engineering:** PostgreSQL · Terraform · Dagster · Docker · GitHub Actions  
+**AI:** LangChain · LangGraph · RAG · pgvector · Ollama · MCP
