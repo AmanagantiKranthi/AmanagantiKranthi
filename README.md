@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/AmanagantiKranthi/AmanagantiKranthi/main/profile-banner.svg" alt="Colorful data engineering pipeline banner" width="100%">
+
+</div>
+
 <div align="right">
 
 <img src="https://komarev.com/ghpvc/?username=AmanagantiKranthi&label=Profile%20views&color=6b7280&style=flat-square" alt="Profile views">
@@ -16,7 +22,18 @@ Hyderabad, India · [LinkedIn](https://www.linkedin.com/in/kranthi-kumar-a-b75b9
 
 <a href="https://www.credly.com/badges/c844057f-0bb9-48f4-8944-9f55b54602d2/public_url"><img src="https://img.shields.io/badge/AWS%20Certified-Data%20Engineer%20%E2%80%93%20Associate-FF9900?style=flat-square&labelColor=232F3E" alt="AWS Certified Data Engineer – Associate"></a>
 
+<p>
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900" alt="AWS">
+<img src="https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" alt="PySpark">
+<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+<img src="https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform">
+<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+</p>
+
 </div>
+
+<a href="https://tenor.com/view/data-science-gif-25008879"><img align="right" width="220" src="https://media1.tenor.com/m/jQC3zFTfYDkAAAAd/data-science.gif" alt="Animated data visualization showing ride clusters"></a>
 
 ## About
 
