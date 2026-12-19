@@ -1,6 +1,10 @@
-<div align="center">
+<div align="right">
 
 <img src="https://komarev.com/ghpvc/?username=AmanagantiKranthi&label=Profile%20views&color=6b7280&style=flat-square" alt="Profile views">
+
+</div>
+
+<div align="center">
 
 # Kranthi Kumar Amanaganti
 
