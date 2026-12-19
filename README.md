@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/AmanagantiKranthi/AmanagantiKranthi/631257370c8600ece42d5f646f368c4445934c05/profile-banner.svg" alt="Colorful data engineering pipeline banner" width="100%">
+<img src="https://raw.githubusercontent.com/AmanagantiKranthi/AmanagantiKranthi/93c352364f988c5ce93014b7b048894f83fe99fb/profile-banner.svg" alt="Colorful data engineering pipeline banner" width="100%">
 
 </div>
 
@@ -12,11 +12,9 @@
 
 <div align="center">
 
-# Kranthi Kumar Amanaganti
+**AWS Data Engineering · PySpark · SQL · Applied AI**
 
-### Data Engineer · AWS · PySpark · SQL
-
-Reliable data pipelines with traceable quality checks and reconciled outputs.
+Batch lakehouses with traceable quality checks, reconciled outputs and clear run evidence.
 
 Hyderabad, India · [LinkedIn](https://www.linkedin.com/in/kranthi-kumar-a-b75b9965/) · [Email](mailto:kranthiamanaganti@gmail.com)
 
@@ -33,7 +31,7 @@ Hyderabad, India · [LinkedIn](https://www.linkedin.com/in/kranthi-kumar-a-b75b9
 
 </div>
 
-<a href="https://tenor.com/view/data-science-gif-25008879"><img align="right" width="220" src="https://media1.tenor.com/m/jQC3zFTfYDkAAAAd/data-science.gif" alt="Animated data visualization showing ride clusters"></a>
+<a href="https://github.com/AmanagantiKranthi/enterprise-healthcare-omop-rwe/blob/main/docs/portfolio_demo.md"><img align="right" width="340" src="https://raw.githubusercontent.com/AmanagantiKranthi/AmanagantiKranthi/f647092678a01fb3c2cb6ff9001347123facc418/portfolio-evidence.svg" alt="Portfolio evidence: 63 million synthetic claims rows, zero independent restatement differences, and 323 healthcare CI tests"></a>
 
 ## About
 
