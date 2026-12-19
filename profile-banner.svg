@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Kranthi Kumar Amanaganti — Data Engineering</title>
+  <desc id="desc">A colorful illustration of data flowing through a cloud lakehouse pipeline.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10172a"/>
+      <stop offset="55%" stop-color="#173b70"/>
+      <stop offset="100%" stop-color="#087f8c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#55e6c1"/>
+      <stop offset="100%" stop-color="#61a8ff"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b28dff"/>
+      <stop offset="100%" stop-color="#63d9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="28" fill="url(#bg)"/>
+  <circle cx="1060" cy="48" r="150" fill="#7c3aed" opacity=".14"/>
+  <circle cx="1140" cy="250" r="170" fill="#22d3ee" opacity=".12"/>
+  <path d="M0 230 C190 175 285 300 455 230 S740 160 910 220 S1090 280 1200 205" fill="none" stroke="#8be9ff" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M0 248 C190 193 285 318 455 248 S740 178 910 238 S1090 298 1200 223" fill="none" stroke="#a78bfa" stroke-opacity=".22" stroke-width="2"/>
+  <g opacity=".38" stroke="#b9eaff" stroke-width="1">
+    <path d="M720 44v74M790 26v92M860 52v66M930 34v84M1000 46v72M1070 22v96M1140 48v70"/>
+  </g>
+  <g fill="#dff8ff" opacity=".8">
+    <circle cx="720" cy="42" r="3"/><circle cx="790" cy="24" r="3"/><circle cx="860" cy="50" r="3"/>
+    <circle cx="930" cy="32" r="3"/><circle cx="1000" cy="44" r="3"/><circle cx="1070" cy="20" r="3"/><circle cx="1140" cy="46" r="3"/>
+  </g>
+  <g transform="translate(70 74)">
+    <rect width="134" height="134" rx="28" fill="#ffffff" opacity=".1" stroke="#ffffff" stroke-opacity=".3"/>
+    <path d="M39 104V30h57v15H57v15h34v15H57v29H39z" fill="url(#accent)"/>
+    <circle cx="103" cy="100" r="8" fill="#b28dff"/>
+  </g>
+  <text x="242" y="126" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="35" font-weight="700" letter-spacing="1.2">KRANTHI KUMAR AMANAGANTI</text>
+  <text x="244" y="169" fill="#bfefff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="3">DATA ENGINEERING  ·  AWS  ·  LAKEHOUSES  ·  APPLIED AI</text>
+  <g transform="translate(246 203)" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">
+    <rect width="116" height="32" rx="16" fill="#34d399" opacity=".2" stroke="#6ee7b7" stroke-opacity=".55"/>
+    <text x="58" y="21" fill="#c7ffeb" text-anchor="middle">QUALITY</text>
+    <rect x="128" width="116" height="32" rx="16" fill="#60a5fa" opacity=".2" stroke="#93c5fd" stroke-opacity=".55"/>
+    <text x="186" y="21" fill="#d9edff" text-anchor="middle">RELIABILITY</text>
+    <rect x="256" width="116" height="32" rx="16" fill="#c084fc" opacity=".2" stroke="#d8b4fe" stroke-opacity=".55"/>
+    <text x="314" y="21" fill="#f0ddff" text-anchor="middle">RECONCILIATION</text>
+  </g>
+  <g transform="translate(830 130)" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round">
+    <path d="M0 28h60m44 0h60m44 0h60"/>
+  </g>
+  <g transform="translate(830 130)">
+    <rect x="-3" y="7" width="50" height="42" rx="10" fill="#1e293b" stroke="#64e4d1" stroke-width="2"/>
+    <path d="M8 19h28M8 28h20M8 37h24" stroke="#b8fff0" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="87" cy="28" r="25" fill="#1e293b" stroke="#74c0fc" stroke-width="2"/>
+    <path d="M75 28h24M87 16v24" stroke="#bfe3ff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M146 7h50v42h-50z" fill="#1e293b" stroke="#c4a1ff" stroke-width="2"/>
+    <path d="M156 37l10-11 8 6 13-15" stroke="#dccaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M229 7h50v42h-50z" fill="#1e293b" stroke="#ffcf70" stroke-width="2"/>
+    <path d="M239 18h30M239 28h30M239 38h22" stroke="#ffe6b3" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
