@@ -32,6 +32,7 @@ MIMIC-IV demo EHR, FHIR R4 and CMS DE-SynPUF claims flow through Bronze, Silver,
 
 - 63 million claims rows; independent SQL restatement found 0 differing rows.
 - CSV and FHIR builds reconcile; the same pipeline ran locally and on AWS with matching output fingerprints.
+- AWS Glue 5.1 portfolio run: MIMIC Silver completed in 207s and OMOP in 455s on 2 G.1X Flex workers. [See reconciliation, runtime, cost and teardown evidence](https://github.com/AmanagantiKranthi/enterprise-healthcare-omop-rwe/blob/main/docs/portfolio_demo.md).
 - 323 CI tests, with PostgreSQL and Delta Lake integration coverage.
 
 **Stack:** PySpark · PostgreSQL · Delta Lake · AWS Glue · S3 · Redshift · Terraform · Dagster
@@ -50,8 +51,9 @@ Synthetic investor, transaction and NAV data flow through an AWS batch lakehouse
 
 Local document question answering with hybrid pgvector and PostgreSQL full-text search, grounded citations and an evidence-based refusal path.
 
-- Includes an evaluation harness and 53 tests against PostgreSQL with pgvector.
-- The published evaluation is an offline hashing-embedder baseline; neural-embedding results are not yet published.
+- 53 tests exercise the evaluation harness and PostgreSQL/pgvector integration.
+- A real-embedding vector-only run using nomic-embed-text scored Hit@1 0.96, Hit@4 0.96 and MRR 0.96 on 30 questions over a small fictional corpus.
+- [Read the evaluation and limits](https://github.com/AmanagantiKranthi/ai-rag-knowledge-assistant/blob/main/eval/results/nomic_embed_text_vector.md): exact in-memory cosine retrieval; PostgreSQL hybrid retrieval and generated-answer accuracy are not measured.
 
 **Stack:** Python · PostgreSQL · pgvector · LangGraph · FastAPI · MCP · Ollama
 
