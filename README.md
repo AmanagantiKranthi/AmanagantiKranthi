@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/AmanagantiKranthi/AmanagantiKranthi/93c352364f988c5ce93014b7b048894f83fe99fb/profile-banner.svg" alt="Colorful data engineering pipeline banner" width="100%">
+<img src="https://raw.githubusercontent.com/AmanagantiKranthi/AmanagantiKranthi/main/profile-banner-v2.svg" alt="Colorful data engineering pipeline banner" width="100%">
 
 </div>
 
@@ -31,7 +31,7 @@ Hyderabad, India · [LinkedIn](https://www.linkedin.com/in/kranthi-kumar-a-b75b9
 
 </div>
 
-<a href="https://github.com/AmanagantiKranthi/enterprise-healthcare-omop-rwe/blob/main/docs/portfolio_demo.md"><img align="right" width="340" src="https://raw.githubusercontent.com/AmanagantiKranthi/AmanagantiKranthi/f647092678a01fb3c2cb6ff9001347123facc418/portfolio-evidence.svg" alt="Portfolio evidence: 63 million synthetic claims rows, zero independent restatement differences, and 323 healthcare CI tests"></a>
+<a href="https://github.com/AmanagantiKranthi/enterprise-healthcare-omop-rwe/blob/main/docs/portfolio_demo.md"><img align="right" width="340" src="https://raw.githubusercontent.com/AmanagantiKranthi/AmanagantiKranthi/main/portfolio-evidence-v2.svg" alt="Portfolio evidence: 63 million synthetic claims rows, zero independent restatement differences, and 323 healthcare CI tests"></a>
 
 ## About
 
