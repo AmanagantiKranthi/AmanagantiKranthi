@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://komarev.com/ghpvc/?username=AmanagantiKranthi&label=Profile%20views&color=6b7280&style=flat-square" alt="Profile views">
+
 # Kranthi Kumar Amanaganti
 
 ### Data Engineer · AWS Data Engineering · Generative AI
@@ -99,6 +101,3 @@ flowchart LR
 
 <br>
 
-<div align="center">
-<img src="https://komarev.com/ghpvc/?username=AmanagantiKranthi&label=Profile%20views&color=6b7280&style=flat-square" alt="Profile views">
-</div>
