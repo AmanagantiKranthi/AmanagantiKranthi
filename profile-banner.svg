@@ -42,6 +42,9 @@
     <rect x="256" width="116" height="32" rx="16" fill="#c084fc" opacity=".2" stroke="#d8b4fe" stroke-opacity=".55"/>
     <text x="314" y="21" fill="#f0ddff" text-anchor="middle">RECONCILIATION</text>
   </g>
+  <circle r="5" fill="#ffffff" opacity=".95">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M885 158 L935 158 L995 158 L1039 158 L1098 158"/>
+  </circle>
   <g transform="translate(830 130)" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round">
     <path d="M0 28h60m44 0h60m44 0h60"/>
   </g>
