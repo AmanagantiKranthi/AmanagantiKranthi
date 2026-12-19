@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/AmanagantiKranthi/AmanagantiKranthi/main/profile-banner.svg" alt="Colorful data engineering pipeline banner" width="100%">
+<img src="https://raw.githubusercontent.com/AmanagantiKranthi/AmanagantiKranthi/d38e07080d010c5bdf967f97792be6ce7fdf412e/profile-banner.svg" alt="Colorful data engineering pipeline banner" width="100%">
 
 </div>
 
