@@ -16,7 +16,7 @@
 
 Batch lakehouses with traceable quality checks, reconciled outputs and clear run evidence.
 
-Hyderabad, India · [LinkedIn](https://www.linkedin.com/in/kranthi-kumar-a-b75b9965/) · [Email](https://mail.google.com/mail/?view=cm&fs=1&to=kranthiamanaganti%40gmail.com)
+Hyderabad, India · <a href="https://www.linkedin.com/in/kranthi-kumar-a-b75b9965/"><img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="LinkedIn" width="18" height="18"></a> · <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kranthiamanaganti%40gmail.com"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail" width="18" height="18"></a>
 
 <a href="https://www.credly.com/badges/c844057f-0bb9-48f4-8944-9f55b54602d2/public_url"><img src="https://img.shields.io/badge/AWS%20Certified-Data%20Engineer%20%E2%80%93%20Associate-FF9900?style=flat-square&labelColor=232F3E" alt="AWS Certified Data Engineer – Associate"></a>
 
